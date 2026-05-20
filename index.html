@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Last-Mile Help Optimizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>AI Last-Mile Help Optimizer</h1>
+        <p>Connecting urgent needs with nearby available helpers instantly.</p>
+        <button id="seed-demo" class="btn btn-primary" type="button" style="width:auto;margin-top:1rem;">Seed Demo Data</button>
+      </header>
+
+      <div class="dashboard">
+        <div class="dash-card">
+          <h3>Total Requests</h3>
+          <p id="total-requests">0</p>
+        </div>
+        <div class="dash-card">
+          <h3>Total Helpers</h3>
+          <p id="total-helpers">0</p>
+        </div>
+        <div class="dash-card">
+          <h3>Total Matches</h3>
+          <p id="total-matches">0</p>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <div class="forms-column">
+          <!-- Add Request Form -->
+          <div class="card form-card">
+            <h2>Add Urgent Request</h2>
+            <form id="request-form">
+              <div class="form-group">
+                <label for="req-name">Requester Name</label>
+                <input type="text" id="req-name" required placeholder="Enter name">
+              </div>
+              <div class="form-group">
+                <label for="req-type">Help Type</label>
+                <select id="req-type" required>
+                  <option value="" disabled selected>Select help type</option>
+                  <option value="Blood">Blood</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Medicine">Medicine</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="req-location">Location</label>
+                <input type="text" id="req-location" required placeholder="Enter city or area">
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+          </div>
+
+          <!-- Add Helper Form -->
+          <div class="card form-card">
+            <h2>Add Available Helper</h2>
+            <form id="helper-form">
+              <div class="form-group">
+                <label for="help-name">Helper Name</label>
+                <input type="text" id="help-name" required placeholder="Enter name">
+              </div>
+              <div class="form-group">
+                <label for="help-type">Help Type</label>
+                <select id="help-type" required>
+                  <option value="" disabled selected>Select help type</option>
+                  <option value="Blood">Blood</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Medicine">Medicine</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="help-location">Location</label>
+                <input type="text" id="help-location" required placeholder="Enter city or area">
+              </div>
+              <button type="submit" class="btn btn-secondary">Register Helper</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lists-column">
+          <div class="card list-card">
+            <h2>Active Requests & Matches</h2>
+            <div id="requests-list" class="requests-list">
+              <!-- Requests will be injected here via JS -->
+            </div>
+            <div class="empty-state" id="empty-requests">
+              No active requests at the moment.
+            </div>
+          </div>
+          
+          <div class="card list-card">
+            <h2>Registered Helpers</h2>
+            <div id="helpers-list" class="helpers-list">
+              <!-- Helpers will be injected here via JS -->
+            </div>
+            <div class="empty-state" id="empty-helpers">
+              No registered helpers yet.
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
